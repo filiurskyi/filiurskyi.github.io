@@ -6,6 +6,8 @@ stack:
   - qml
   - kde plasma
 draft: false
+relatedPosts:
+  - 2026/power-supply-meter
 featured: true
 githubUrl: https://github.com/filiurskyi/plasma-applet-power-supply-meter
 websiteUrl: https://www.opendesktop.org/p/2382745/

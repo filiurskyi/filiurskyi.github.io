@@ -6,6 +6,8 @@ stack:
   - astro
   - typescript
 draft: false
+relatedPosts:
+  - 2026/starglow
 featured: true
 githubUrl: https://github.com/glowing-space/starglow
 ---
