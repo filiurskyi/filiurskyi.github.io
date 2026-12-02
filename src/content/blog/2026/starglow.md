@@ -24,3 +24,5 @@ This should qualify for 512kb and darktheme clubs with dark-by-default and ~220K
 Come see its GitHub repo for more, maybe your stars are generous :D !
 
 Generally, I am very proud of it because it turned out exactly as I wanted it to be. Its MIT so feel free to customise as you like, I will be glad to help anyways. 
+
+UPD: now officially on [astro themes](https://portal.astro.build/themes/starglow/)
