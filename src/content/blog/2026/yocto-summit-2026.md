@@ -3,8 +3,8 @@ title: "Yocto summit 2026"
 description: "Yocto summit 2026 summaries and thoughts"
 pubDatetime: 2026-12-06T13:19:19+01:00
 tags:
-  - Yocto
-  - Linux
+  - yocto
+  - linux
   - thoughts
 draft: true
 ---
