@@ -90,6 +90,7 @@ export default defineStarglowConfig({
   links: [
     { type: "rss", url: "/rss.xml" },
     { type: "github", url: "https://github.com/filiurskyi" },
+    { type: "mastodon", url: "https://hachyderm.io/@filiurskyi" },
     // Kept out of the HTML and the repo; filled in on hover, focus or click.
     {
       type: "email",
