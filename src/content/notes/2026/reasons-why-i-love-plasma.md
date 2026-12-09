@@ -1,8 +1,8 @@
 ---
-title: "Reasons why I love plasma"
+title: Reasons why I love plasma
 tags:
   - linux
-draft: true
+draft: false
 ---
 
 %% optional keys: description, updated, canonicalUrl, syndication. Dates come from git. %%
