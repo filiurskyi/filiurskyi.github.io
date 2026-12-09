@@ -37,6 +37,7 @@ export default {
   post: {
     updatedAt: "Updated",
     readingTime: "{{minutes}} min read",
+    partOf: "Part of",
     draft: "Draft",
     permalink: "Permalink",
     copyLink: "Copy link",
@@ -53,7 +54,7 @@ export default {
     copied: "copied",
     copyFailed: "Copy failed",
     copyCodeFailed: "select and copy",
-    draftNotice: "Draft: visible in development only, never published.",
+    draftNotice: "Draft: visible in development only, until published.",
     contentsLabel: "contents",
   },
   pagination: {

@@ -20,7 +20,6 @@ type Props = {
   /** A later modification date, shown as "updated". */
   modDatetime?: string | Date | null;
   timezone?: string;
-  draft?: boolean;
   minutes: number;
   author?: string;
   summary?: string;
@@ -32,7 +31,6 @@ const {
   year,
   modDatetime,
   timezone: postTimezone,
-  draft,
   minutes,
   author,
   summary,
@@ -87,10 +85,4 @@ const format = "YYYY-MM-DD";
     </span>
   )}
   {summary && <data class="p-summary" value={summary} hidden />}
-  {import.meta.env.DEV && draft && (
-    <>
-      <span aria-hidden="true"> · </span>
-      <span>{t.post.draft.toLowerCase()}</span>
-    </>
-  )}
 </p>

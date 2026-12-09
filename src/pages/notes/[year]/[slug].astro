@@ -101,7 +101,6 @@ const noteJsonLd = toJsonLd(
         kind={t.content.typeNote.toLowerCase()}
         date={date}
         {year}
-        draft={note.data.draft}
         minutes={readingTime(note.body ?? "")}
         author={config.site.author}
         summary={description}
