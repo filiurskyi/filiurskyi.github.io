@@ -102,12 +102,6 @@ const projectJsonLd = toJsonLd(
         <span class="status" data-status={status}>
           {t.project.status[status].toLowerCase()}
         </span>
-        {import.meta.env.DEV && project.data.draft && (
-          <>
-            <span aria-hidden="true"> · </span>
-            <span>{t.post.draft.toLowerCase()}</span>
-          </>
-        )}
       </p>
       <BackButton />
     </Fragment>

@@ -161,7 +161,6 @@ const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).href;
         date={pubDatetime}
         {modDatetime}
         {timezone}
-        {draft}
         minutes={readingTime(post.body)}
         author={post.data.author}
         summary={description}
