@@ -125,7 +125,11 @@ const projectJsonLd = toJsonLd(
         {stack.length > 0 && (
           <>
             <dt>{t.project.stack.toLowerCase()}</dt>
-            <dd class="meta">{stack.join(" · ")}</dd>
+            <dd class="meta">
+              {stack.map(item => (
+                <span>{item}</span>
+              ))}
+            </dd>
           </>
         )}
         {links.length > 0 && (
