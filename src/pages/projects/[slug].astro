@@ -102,12 +102,6 @@ const projectJsonLd = toJsonLd(
         <span class="status" data-status={status}>
           {t.project.status[status].toLowerCase()}
         </span>
-        {import.meta.env.DEV && project.data.draft && (
-          <>
-            <span aria-hidden="true"> · </span>
-            <span>{t.post.draft.toLowerCase()}</span>
-          </>
-        )}
       </p>
       <BackButton />
     </Fragment>
@@ -125,7 +119,11 @@ const projectJsonLd = toJsonLd(
         {stack.length > 0 && (
           <>
             <dt>{t.project.stack.toLowerCase()}</dt>
-            <dd class="meta">{stack.join(" · ")}</dd>
+            <dd class="meta">
+              {stack.map(item => (
+                <span>{item}</span>
+              ))}
+            </dd>
           </>
         )}
         {links.length > 0 && (

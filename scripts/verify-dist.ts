@@ -270,16 +270,20 @@ const ALWAYS_BUILT_ROUTES = [
   "/sitemap-index.xml",
 ];
 
-function expectedRoutes(): Set<string> {
+function conditionalRoutes(): [boolean, string[]][] {
   const has = (collection: Entry["collection"]) =>
     published.some(entry => entry.collection === collection);
-  const conditional: [boolean, string[]][] = [
+  return [
     [has("blog"), ["/blog/"]],
     [has("notes"), ["/notes/"]],
     [has("projects"), ["/projects/"]],
     [has("blog") || has("notes"), ["/rss.xml"]],
     [published.some(entry => entry.tagged), ["/tags/"]],
-    [config.features.search === "pagefind", ["/search/"]],
+    [
+      config.features.search === "pagefind" &&
+        (has("blog") || has("notes") || has("projects")),
+      ["/search/"],
+    ],
     [
       hasSmallWebPage(config),
       [
@@ -289,16 +293,24 @@ function expectedRoutes(): Set<string> {
     ],
     [profileLinks(config.links).some(link => link.url?.trim()), ["/contact/"]],
   ];
+}
+
+function expectedRoutes(): Set<string> {
   return new Set([
     ...ALWAYS_BUILT_ROUTES,
-    ...conditional.flatMap(([built, routes]) => (built ? routes : [])),
+    ...conditionalRoutes().flatMap(([built, routes]) => (built ? routes : [])),
     ...published.map(entry => entry.route),
   ]);
 }
 
+/** Expected routes exist; a section or page without content is left out. */
 function checkRoutes(): void {
   for (const route of expectedRoutes())
     if (!existsSync(routeFile(route))) fail("", `route ${route} missing`);
+  for (const [built, routes] of conditionalRoutes())
+    for (const route of built ? [] : routes)
+      if (existsSync(routeFile(route)))
+        fail("", `route ${route} is built without content`);
 }
 
 /**
@@ -456,20 +468,6 @@ function checkSearchBundle(): void {
   } catch {
     fail("pagefind/pagefind-entry.json", "invalid JSON");
   }
-}
-
-/** /search/ shows the nothing-published line exactly when the index is empty. */
-function checkSearchPage(): void {
-  if (config.features.search !== "pagefind") return;
-  const file = routeFile("/search/");
-  if (!existsSync(file)) return;
-  const indexed = searchIndex.urls.length;
-  const empty = /<div\b[^>]*\sdata-search-empty[\s>=]/.test(read(file));
-  if (empty !== (indexed === 0))
-    fail(
-      "search/index.html",
-      `shows ${empty ? "empty" : "search"} but ${indexed} page(s) are indexed`
-    );
 }
 
 // --- Discovery: sitemap, robots, feed and canonical --------------------------
@@ -903,7 +901,6 @@ run("discovery", () => {
 });
 run("search", () => {
   checkSearchBundle();
-  checkSearchPage();
 });
 run("accessibility", () => {
   checkPalettes();

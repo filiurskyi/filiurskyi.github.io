@@ -11,7 +11,10 @@ import { useTranslations, useLocale } from "@/i18n";
 import config from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
-  return paginate(await getNoteItems(), { pageSize: config.posts.perPage });
+  const items = await getNoteItems();
+  return items.length > 0
+    ? paginate(items, { pageSize: config.posts.perPage })
+    : [];
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
@@ -24,13 +27,11 @@ const t = useTranslations(locale);
   <Header />
 
   <Main pageTitle={t.pages.notesTitle}>
-    {page.data.length > 0 && (
-      <ul class="index">
-        {page.data.map(item => (
-          <ItemRow item={item} />
-        ))}
-      </ul>
-    )}
+    <ul class="index">
+      {page.data.map(item => (
+        <ItemRow item={item} />
+      ))}
+    </ul>
     <Pagination {page} />
   </Main>
 

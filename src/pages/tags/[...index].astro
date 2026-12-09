@@ -9,7 +9,12 @@ import { getUniqueTags } from "@/utils/getUniqueTags";
 import { getAllItems } from "@/utils/content/items";
 import { slugifyAll } from "@/utils/slugify";
 import { tplStr, useTranslations, useLocale } from "@/i18n";
+import { getSections } from "@/utils/content/sections";
 import config from "@/config";
+
+export async function getStaticPaths() {
+  return (await getSections()).tags ? [{ params: { index: undefined } }] : [];
+}
 
 const items = await getAllItems();
 const tags = getUniqueTags(items).map(({ tag, tagName }) => ({

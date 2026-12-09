@@ -9,6 +9,12 @@ import Tag from "@/components/Tag.astro";
 import RelatedContent from "@/components/RelatedContent.astro";
 import { getAllItems, postToItem } from "@/utils/content/items";
 import { getRelatedItems } from "@/utils/content/related";
+import {
+  getProjectUrl,
+  getVisibleProjects,
+  projectsOfPost,
+  sortProjects,
+} from "@/utils/content/projects";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyStr } from "@/utils/slugify";
@@ -89,6 +95,12 @@ const {
 } = post.data;
 
 const related = getRelatedItems(postToItem(post), await getAllItems());
+const projects = sortProjects(
+  projectsOfPost(await getVisibleProjects(), post.id)
+).map(project => ({
+  title: project.data.title,
+  href: getProjectUrl(project.id, locale),
+}));
 
 const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
@@ -149,7 +161,6 @@ const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).href;
         date={pubDatetime}
         {modDatetime}
         {timezone}
-        {draft}
         minutes={readingTime(post.body)}
         author={post.data.author}
         summary={description}
@@ -172,6 +183,21 @@ const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).href;
     <ArticleEnhancements />
 
     <BackToTopButton />
+
+    {projects.length > 0 && (
+      <p class="part-of meta" data-pagefind-ignore>
+        {t.post.partOf.toLowerCase()}{" "}
+        {projects.map((project, index) => (
+          <>
+            {index > 0 && ", "}
+            <a href={project.href} class="text-link">
+              {project.title}
+            </a>
+          </>
+        ))}{" "}
+        {t.content.typeProject.toLowerCase()}
+      </p>
+    )}
 
     {tags.length > 0 && (
       <ul class="post-tags" aria-label={t.post.tagLabel}>

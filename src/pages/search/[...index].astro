@@ -10,12 +10,15 @@ import { getSections } from "@/utils/content/sections";
 import { listParts, useTranslations, useLocale } from "@/i18n";
 import config from "@/config";
 
-const locale = useLocale(Astro);
-
-const notFoundUrl = getRelativeLocaleUrl(locale, "404");
-if (config.features.search !== "pagefind" && notFoundUrl) {
-  return Astro.rewrite(notFoundUrl);
+export async function getStaticPaths() {
+  const sections = await getSections();
+  const searchable = sections.posts || sections.notes || sections.projects;
+  return config.features.search === "pagefind" && searchable
+    ? [{ params: { index: undefined } }]
+    : [];
 }
+
+const locale = useLocale(Astro);
 
 const backUrl = config.features.showBackButton
   ? `${Astro.url.pathname}`
@@ -25,11 +28,7 @@ const pagefindBundlePath = getAssetPath("pagefind/");
 
 const t = useTranslations(locale);
 
-// The helper behind the nav entries, so this is true exactly when the search
-// index holds pages. An empty index makes the Pagefind client throw, so
-// nothing is mounted until something is published.
 const sections = await getSections();
-const searchable = sections.posts || sections.notes || sections.projects;
 
 // `search.noscript` and `search.noResults` list only sections with content.
 const linkClass = "text-link";
@@ -64,34 +63,16 @@ const noResultsParts = listParts(
   <Header />
 
   <Main pageTitle={t.pages.searchTitle}>
-    {searchable ? (
-      <>
-        <div
-          id="pagefind-search"
-          transition:persist
-          data-back-url={backUrl}
-          data-bundle-path={pagefindBundlePath}
-          data-error-search={t.search.errorLoad}
-        >
-          <noscript>
-            <p>
-              {noscriptParts.map(part =>
-                typeof part === "string" ? (
-                  part
-                ) : (
-                  <a href={part.href} class={linkClass}>
-                    {part.label}
-                  </a>
-                )
-              )}
-            </p>
-          </noscript>
-          <template data-search-empty-template>
-            <p>{t.search.empty}</p>
-          </template>
-        </div>
-        <p class="search-next">
-          {noResultsParts.map(part =>
+    <div
+      id="pagefind-search"
+      transition:persist
+      data-back-url={backUrl}
+      data-bundle-path={pagefindBundlePath}
+      data-error-search={t.search.errorLoad}
+    >
+      <noscript>
+        <p>
+          {noscriptParts.map(part =>
             typeof part === "string" ? (
               part
             ) : (
@@ -101,12 +82,22 @@ const noResultsParts = listParts(
             )
           )}
         </p>
-      </>
-    ) : (
-      <div id="pagefind-search" data-search-empty>
+      </noscript>
+      <template data-search-empty-template>
         <p>{t.search.empty}</p>
-      </div>
-    )}
+      </template>
+    </div>
+    <p class="search-next">
+      {noResultsParts.map(part =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <a href={part.href} class={linkClass}>
+            {part.label}
+          </a>
+        )
+      )}
+    </p>
   </Main>
 
   <Footer />
