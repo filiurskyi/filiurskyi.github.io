@@ -9,9 +9,11 @@ function table(font: Buffer, tag: string): Buffer | undefined {
   for (let index = 0; index < count; index += 1) {
     const at = first + index * size;
     if (font.toString("latin1", at, at + 4) !== tag) continue;
-    const offset = font.readUInt32BE(at + 4);
-    if (!woff)
+    if (!woff) {
+      const offset = font.readUInt32BE(at + 8);
       return font.subarray(offset, offset + font.readUInt32BE(at + 12));
+    }
+    const offset = font.readUInt32BE(at + 4);
     const stored = font.readUInt32BE(at + 8);
     const original = font.readUInt32BE(at + 12);
     const data = font.subarray(offset, offset + stored);
