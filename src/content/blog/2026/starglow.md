@@ -4,7 +4,7 @@ description: Minimalistic neon `astro` blog theme
 pubDatetime: 2026-11-27T20:30:00+01:00
 tags:
   - starglow
-draft: true
+draft: false
 ---
 Modern web is full of frameworks that one can dive into. I felt like they were not perfectly tailored for my needs, so decisions were made...
 
