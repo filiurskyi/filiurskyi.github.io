@@ -36,6 +36,15 @@ export function getProjectUrl(
   return getRelativeLocaleUrl(locale, `projects/${id}`);
 }
 
+/** Projects that list the post `postId` in their `relatedPosts`. */
+export function projectsOfPost<
+  T extends { data: { relatedPosts: { id: string }[] } },
+>(projects: T[], postId: string): T[] {
+  return projects.filter(project =>
+    project.data.relatedPosts.some(ref => ref.id === postId)
+  );
+}
+
 export async function getVisibleProjects(): Promise<Project[]> {
   return (await getCollection("projects")).filter(isVisible);
 }

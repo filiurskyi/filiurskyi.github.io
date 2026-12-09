@@ -36,6 +36,7 @@ export interface UIStrings {
     updatedAt: string;
     /** `{{minutes}}` is replaced with the rounded-up reading time. */
     readingTime: string;
+    partOf: string;
     draft: string;
     /** No-JS and no-clipboard label of the copy-link control. */
     permalink: string;

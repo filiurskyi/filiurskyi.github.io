@@ -37,6 +37,7 @@ export default {
   post: {
     updatedAt: "Updated",
     readingTime: "{{minutes}} min read",
+    partOf: "Part of",
     draft: "Draft",
     permalink: "Permalink",
     copyLink: "Copy link",

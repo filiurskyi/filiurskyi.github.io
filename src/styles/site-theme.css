@@ -1249,6 +1249,14 @@ body {
   list-style: none;
 }
 
+.part-of {
+  margin: var(--s7) 0 0;
+}
+
+.part-of + .post-tags {
+  margin-top: var(--s4);
+}
+
 .tag {
   font: var(--t-meta);
   color: var(--muted-foreground);
